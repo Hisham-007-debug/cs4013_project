@@ -1,4 +1,6 @@
-public class Module {
+import java.io.Serializable;
+
+public class Module implements Serializable {
     private String code;
     private String name;
     private Professor moduleHead;
@@ -10,15 +12,19 @@ public class Module {
         this.moduleHead = moduleHead;
         this.credits = credits;
     }
+
     public String getCode() {
         return code;
     }
+
     public String getName() {
         return name;
     }
+
     public Professor getModuleHead() {
         return moduleHead;
     }
+
     public int getCredits() {
         return credits;
     }

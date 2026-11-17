@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.util.List;
 
-public class RecordsSystem {
+public class RecordsSystem implements Serializable {
     private List<Person> people;
     private List<Programme> programmes;
 

@@ -1,4 +1,6 @@
-public class Person {
+import java.io.Serializable;
+
+public class Person implements Serializable {
     private String name;
     private String email;
     private final int id;
@@ -17,6 +19,7 @@ public class Person {
     public String getName() {
         return name;
     }
+
     public String getEmail() {
         return email;
     }

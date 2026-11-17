@@ -1,4 +1,6 @@
-public class Semester {
+import java.io.Serializable;
+
+public class Semester implements Serializable {
     public enum Terms { AUTUMN, SPRING, SUMMER }
 
     private int year;
