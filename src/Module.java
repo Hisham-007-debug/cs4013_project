@@ -1,5 +1,6 @@
 public class Module {
-    String code;
-    String name;
-    String moduleHead;
+    private String code;
+    private String name;
+    private Professor moduleHead;
+    private int credits;
 }

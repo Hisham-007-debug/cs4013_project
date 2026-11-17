@@ -1,9 +1,10 @@
 import java.util.HashMap;
 
 public class Student {
-    String name;
-    int id;
+    private int id;
+    private String name;
 
-    Programme programme;
-    HashMap<Module, Float> results;
+    private Programme programme;
+    private int yearOfStudy;
+    private HashMap<Module, Float> results;
 }

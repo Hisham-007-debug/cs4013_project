@@ -1,9 +1,10 @@
-import java.util.ArrayList;
+import java.util.List;
 
 public class Programme {
-    String name;
+    private int code;
+    private String name;
 
-    ArrayList<Student> students;
-    ArrayList<Module> modules;
-    String courseHead;
+    private List<Student> students;
+    private List<List<Module>> modules;
+    private Professor courseHead;
 }
