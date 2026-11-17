@@ -23,5 +23,7 @@
 hs_err_pid*
 replay_pid*
 
+# various editor specific files
 /.idea/
 /cs4013_project.iml
+.clang-format

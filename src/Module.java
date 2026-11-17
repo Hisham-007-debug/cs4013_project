@@ -13,13 +13,13 @@ public class Module {
     public String getCode() {
         return code;
     }
-    public String getName(){
+    public String getName() {
         return name;
     }
     public Professor getModuleHead() {
         return moduleHead;
     }
-    public int getCredits(){
+    public int getCredits() {
         return credits;
     }
 }

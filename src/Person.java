@@ -1,16 +1,16 @@
 public class Person {
     private String name;
     private String email;
-    private final int personId;
+    private final int id;
 
-    protected Person(String name, String email, int personId){
+    public Person(String name, String email, int id) {
         this.name = name;
         this.email = email;
-        this.personId = personId;
-        if (name == null || name.isBlank()){
+        this.id = id;
+        if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Name must not be empty.");
         }
-        if (email == null || email.isBlank() || !email.contains("@")){
+        if (email == null || email.isBlank() || !email.contains("@")) {
             throw new IllegalArgumentException("This is not a valid Email Account.");
         }
     }
@@ -21,7 +21,7 @@ public class Person {
         return email;
     }
 
-    public int getId(){
-        return personId;
+    public int getId() {
+        return id;
     }
 }
