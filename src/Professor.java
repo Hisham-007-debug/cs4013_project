@@ -1,3 +1,6 @@
-public class Professor {
-    private String name;
+public class Professor extends Person {
+
+    public Professor(String name, String email) {
+        super(name, email);
+    }
 }

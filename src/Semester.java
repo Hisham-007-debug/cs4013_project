@@ -3,4 +3,9 @@ public class Semester {
 
     private int year;
     private Terms term;
+
+    public Semester(int year, Terms term) {
+        this.year = year;
+        this.term = term;
+    }
 }
