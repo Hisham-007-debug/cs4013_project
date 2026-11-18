@@ -1,9 +1,9 @@
 import java.io.Serializable;
 
 public class Person implements Serializable {
-    private String name;
-    private String email;
-    private final int id;
+    protected String name;
+    protected String email;
+    protected final int id;
 
     public Person(String name, String email, int id) {
         this.name = name;

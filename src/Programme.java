@@ -1,19 +1,20 @@
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.SortedSet;
 
 public class Programme implements Serializable {
     private int code;
     private String name;
 
-    private List<Student> students;
-    private List<List<Module>> modules;
+    private Set<Student> students;
+    private SortedSet<Set<Module>> modules;
     private Professor courseHead;
 
-    public Programme(int code, String name, List<List<Module>> modules) {
+    public Programme(int code, String name, SortedSet<Set<Module>> modules) {
         this.code = code;
         this.name = name;
-        students = new ArrayList<Student>();
+        students = new HashSet<Student>();
         this.modules = modules;
     }
 

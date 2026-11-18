@@ -1,12 +1,13 @@
 import java.io.Serializable;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class RecordsSystem implements Serializable {
-    private List<Person> people;
-    private List<Programme> programmes;
+    private Set<Person> people;
+    private Set<Programme> programmes;
 
-    public RecordsSystem(List<Person> people, List<Programme> programmes) {
-        this.people = people;
-        this.programmes = programmes;
+    public RecordsSystem() {
+        people = new HashSet<Person>();
+        programmes = new HashSet<Programme>();
     }
 }

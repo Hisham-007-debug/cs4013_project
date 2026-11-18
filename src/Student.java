@@ -3,7 +3,7 @@ import java.util.HashMap;
 public class Student extends Person {
     private Programme programme;
     private int yearOfStudy;
-    private HashMap<Module, Float> results;
+    private HashMap<Module, Grade> results;
 
     public Student(int id, String name, String email, Programme programme, int yearOfStudy) {
         super(name, email, id);
@@ -12,6 +12,7 @@ public class Student extends Person {
             programme.enrol(this);
         }
         this.yearOfStudy = yearOfStudy;
+        results = new HashMap<Module, Grade>();
     }
 
     public Programme getProgramme() {
