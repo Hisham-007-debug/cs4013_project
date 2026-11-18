@@ -30,3 +30,4 @@ replay_pid*
 /.idea/
 /cs4013_project.iml
 .clang-format
+/record.bin

@@ -1,6 +1,7 @@
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class RecordsSystem implements Serializable {
     private Set<Person> people;
@@ -9,5 +10,29 @@ public class RecordsSystem implements Serializable {
     public RecordsSystem() {
         people = new HashSet<Person>();
         programmes = new HashSet<Programme>();
+    }
+
+    public void addPerson(Person p) {
+        people.add(p);
+    }
+
+    public Set<Programme> getProgrammes() {
+        return programmes;
+    }
+
+    public Set<Student> getStudents() {
+        return people
+            .stream()                          // using streams since i'm familiar with rust's iterators
+            .filter(p -> p instanceof Student) // only keeps items which satisfy the predicate
+            .map(s -> (Student)s)              // casts all the items to the right type
+            .collect(Collectors.toSet());      // turns stream back to set
+    }
+
+    public Set<Professor> getProfessors() {
+        return people // same as above
+            .stream()
+            .filter(p -> p instanceof Professor)
+            .map(s -> (Professor)s)
+            .collect(Collectors.toSet());
     }
 }

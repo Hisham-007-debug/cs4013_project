@@ -28,4 +28,10 @@ public class Student extends Person {
             programme.enrol(this);
         }
     }
+
+    @Override
+    public String toString() {
+        // TODO: replace this placeholder
+        return "%08d %s <%s>".formatted(id, name, email);
+    }
 }
