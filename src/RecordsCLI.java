@@ -24,7 +24,7 @@ public class RecordsCLI {
         }
     }
     private static void printHelp() {
-        System.out.println("Usage: java RecordsCLI <command> [args...]");
+        System.out.println("Usage: java -jar StudentRecords.java <command> [args...]");
         System.out.println("Commands: add, list, help");
     }
 }
