@@ -1,6 +1,4 @@
-import java.io.Serializable;
-
-public class Semester implements Serializable, Comparable<Semester> {
+public class Semester implements Comparable<Semester> {
     public enum Terms {
         AUTUMN(0),
         SPRING(1),
@@ -9,6 +7,17 @@ public class Semester implements Serializable, Comparable<Semester> {
 
         Terms(int order) {
             this.order = order;
+        }
+
+        public static Terms fromInt(int a) {
+            switch (a) {
+            case 0:
+                return AUTUMN;
+            case 1:
+                return SPRING;
+            default:
+                return SUMMER;
+            }
         }
     }
     public enum YearStyle { ABSOLUTE, RELATIVE }

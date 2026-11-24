@@ -12,11 +12,23 @@ public class Student extends Person {
             programme.enrol(this);
         }
         this.yearOfStudy = yearOfStudy;
-        results = new HashMap<Module, Grade>();
+        results = new HashMap<>();
     }
 
     public Programme getProgramme() {
         return programme;
+    }
+
+    public int getYearOfStudy() {
+        return yearOfStudy;
+    }
+
+    public void setResult(Module module, Grade grade) {
+        results.put(module, grade);
+    }
+
+    public HashMap<Module, Grade> getResults() {
+        return results;
     }
 
     public void enrol(Programme programme) {

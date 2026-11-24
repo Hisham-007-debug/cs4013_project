@@ -1,15 +1,7 @@
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InvalidClassException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.StreamCorruptedException;
 import java.util.Arrays;
 
 public class RecordsCLI {
-    private static String dataFile = "record.bin";
-
     public static void main(String[] args) {
         if (args.length < 1) {
             printHelp();
@@ -21,17 +13,10 @@ public class RecordsCLI {
 
         RecordsSystem rs;
         try {
-            var ois = new ObjectInputStream(new FileInputStream(dataFile));
-            rs = (RecordsSystem)ois.readObject();
-            ois.close();
-        } catch (StreamCorruptedException e) {
-            printErr("%s is corrupt".formatted(dataFile));
+            rs = RecordsSystem.deserialize();
+        } catch (IOException e) {
+            printErr("could not read from file!\n" + e);
             return;
-        } catch (InvalidClassException e) {
-            printErr("%s is an invalid class file (did the code update?)".formatted(dataFile));
-            return;
-        } catch (ClassNotFoundException | IOException e) {
-            rs = new RecordsSystem();
         }
 
         // TODO: actual implementation
@@ -41,8 +26,10 @@ public class RecordsCLI {
             rs.addPerson(new Student(Integer.parseInt(sargs[0]), sargs[1], sargs[2], null, Integer.parseInt(sargs[4])));
             break;
         case "list":
-            var students = rs.getStudents();
-            System.out.println(Arrays.toString(students.toArray()));
+            System.out.println(Arrays.toString(rs.getStudents().toArray()));
+            System.out.println(Arrays.toString(rs.getProfessors().toArray()));
+            System.out.println(Arrays.toString(rs.getModules().toArray()));
+            System.out.println(Arrays.toString(rs.getProgrammes().toArray()));
             break;
 
         case "remove":
@@ -70,11 +57,9 @@ public class RecordsCLI {
         }
 
         try {
-            var oos = new ObjectOutputStream(new FileOutputStream(dataFile));
-            oos.writeObject(rs);
-            oos.close();
+            rs.serialize();
         } catch (IOException e) {
-            printErr("could not write to %s".formatted(dataFile));
+            printErr("could not write to file!\n" + e);
         }
     }
 
@@ -84,6 +69,6 @@ public class RecordsCLI {
     }
 
     private static void printErr(String e) {
-        System.err.println("\033[1;31mError:\033[0;31m %s\0330m".formatted(e));
+        System.err.println("\033[1;31mError:\033[0;31m %s\033[0m".formatted(e));
     }
 }

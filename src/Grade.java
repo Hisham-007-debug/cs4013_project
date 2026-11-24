@@ -1,6 +1,6 @@
-import java.io.Serializable;
 
-public class Grade implements Serializable {
+
+public class Grade {
     private float result; // Stores the original decimal
 
     public enum LetterGrades { A1, A2, B1, B2, B3, C1, C2, C3, D1, F }

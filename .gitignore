@@ -23,11 +23,13 @@
 hs_err_pid*
 replay_pid*
 
-
-/build
+/target
+*.csv
 
 # various editor specific files
 /.idea/
 /cs4013_project.iml
 .clang-format
-/record.bin
+/.classpath
+/.project
+/.settings/
