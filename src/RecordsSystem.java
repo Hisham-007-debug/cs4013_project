@@ -52,7 +52,8 @@ public class RecordsSystem implements Serializable {
     }
 
     public boolean addProgramme(Programme programme){
-        if (programmes.stream().noneMatch(prog -> prog.getCode() == programme.getCode())) {
+        if (programmes.stream()
+            .noneMatch(prog -> prog.getCode() == programme.getCode())) {
             return programmes.add(programme);
         }
         return false;
@@ -60,9 +61,9 @@ public class RecordsSystem implements Serializable {
 
     public Programme getProgramme(int code){
         return programmes.stream()
-                .filter(prog -> prog.getCode() == code)
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("This " + code + " does not exist"));
+            .filter(prog -> prog.getCode() == code)
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("This " + code + " does not exist"));
     }
 
     public Set<Module> getModules() {
