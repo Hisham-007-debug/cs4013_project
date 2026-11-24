@@ -28,4 +28,9 @@ public class Module implements Serializable {
     public int getCredits() {
         return credits;
     }
+
+    @Override
+    public String toString() {
+        return "%s %s (%d credits) - Module Head: %s".formatted(code, name, credits, moduleHead);
+    }
 }

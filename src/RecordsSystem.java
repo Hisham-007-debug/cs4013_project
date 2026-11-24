@@ -35,4 +35,19 @@ public class RecordsSystem implements Serializable {
             .map(s -> (Professor)s)
             .collect(Collectors.toSet());
     }
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder("Records System\n");
+
+        sb.append("Students (").append(getStudents().size()).append("):\n");
+        getStudents().forEach(s -> sb.append("  ").append(s).append('\n'));
+
+        sb.append("Professors (").append(getProfessors().size()).append("):\n");
+        getProfessors().forEach(p -> sb.append("  ").append(p).append('\n'));
+
+        sb.append("Programmes (").append(programmes.size()).append("):\n");
+        programmes.forEach(p -> sb.append("  ").append(p).append('\n'));
+
+        return sb.toString();
+    }
 }

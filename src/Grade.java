@@ -46,4 +46,8 @@ public class Grade implements Serializable {
             return LetterGrades.F;
         }
     }
+    @Override
+    public String toString() {
+        return "%s (%d%%)".formatted(getGrade(), getTrueResult());
+    }
 }

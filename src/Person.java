@@ -27,4 +27,8 @@ public class Person implements Serializable {
     public int getId() {
         return id;
     }
+    @Override
+    public String toString() {
+        return "%s %s (ID: %08d) <%s>".formatted(getClass().getSimpleName(), name, id, email);
+    }
 }

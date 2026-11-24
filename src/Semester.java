@@ -10,4 +10,9 @@ public class Semester implements Serializable {
         this.year = year;
         this.term = term;
     }
+    @Override
+    public String toString() {
+        String name = term.name().charAt(0) + term.name().substring(1).toLowerCase();
+        return "%s %d".formatted(name, year);
+    }
 }
