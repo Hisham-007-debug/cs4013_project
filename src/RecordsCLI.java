@@ -20,8 +20,10 @@ public class RecordsCLI {
         String command = args[0].toLowerCase();
 
         RecordsSystem rs;
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(dataFile))) {
-            rs = (RecordsSystem) ois.readObject();
+        try {
+            var ois = new ObjectInputStream(new FileInputStream(dataFile));
+            rs = (RecordsSystem)ois.readObject();
+            ois.close();
         } catch (StreamCorruptedException e) {
             printErr("%s is corrupt".formatted(dataFile));
             return;
@@ -32,18 +34,12 @@ public class RecordsCLI {
             rs = new RecordsSystem();
         }
 
+        // TODO: actual implementation
+        // current is just placeholder for testing (de)ser
         switch (command) {
         case "add":
-            try {
-                rs.addPerson(new Student(Integer.parseInt(sargs[0]), sargs[1], sargs[2], sargs[3], Integer.parseInt(sargs[4])));
-                break;
-            }
-            catch (IllegalArgumentException e)
-            {
-                System.out.println("Not added: " + e.getMessage());
-            }
-
-
+            rs.addPerson(new Student(Integer.parseInt(sargs[0]), sargs[1], sargs[2], null, Integer.parseInt(sargs[4])));
+            break;
         case "list":
             var students = rs.getStudents();
             System.out.println(Arrays.toString(students.toArray()));
