@@ -28,6 +28,16 @@ public class RecordsSystem implements Serializable {
             .collect(Collectors.toSet());      // turns stream back to set
     }
 
+    public boolean removePerson(int id) {
+        for (Person p : people) {
+            if (p.getId() == id) {
+                people.remove(p);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public Set<Professor> getProfessors() {
         return people // same as above
             .stream()

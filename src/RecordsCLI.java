@@ -10,19 +10,18 @@ import java.util.Arrays;
 public class RecordsCLI {
     private static String dataFile = "record.bin";
 
-
     public static void main(String[] args) {
         if (args.length < 1) {
             printHelp();
             return;
         }
 
+        String[] sargs = Arrays.copyOfRange(args, 1, args.length);
         String command = args[0].toLowerCase();
+
         RecordsSystem rs;
-        try {
-            var ois = new ObjectInputStream(new FileInputStream(dataFile));
-            rs = (RecordsSystem)ois.readObject();
-            ois.close();
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(dataFile))) {
+            rs = (RecordsSystem) ois.readObject();
         } catch (StreamCorruptedException e) {
             System.err.println("%s is corrupt".formatted(dataFile));
             return;
@@ -33,17 +32,42 @@ public class RecordsCLI {
             rs = new RecordsSystem();
         }
 
-        // TODO: actual implementation
-        // current is just placeholder for testing (de)ser
         switch (command) {
         case "add":
-            var sargs = Arrays.copyOfRange(args, 1, 4);
-            rs.addPerson(new Student(Integer.parseInt(sargs[0]), sargs[1], sargs[2], null, 1));
-            break;
+            try {
+                rs.addPerson(new Student(Integer.parseInt(sargs[0]), sargs[1], sargs[2], sargs[3], Integer.parseInt(sargs[4])));
+                break;
+            }
+            catch (IllegalArgumentException e)
+            {
+                System.out.println("Not added: " + e.getMessage());
+            }
+
+
         case "list":
             var students = rs.getStudents();
             System.out.println(Arrays.toString(students.toArray()));
             break;
+
+        case "remove":
+            if (sargs.length < 1) {
+                System.out.println("Usage: remove <id>");
+                break;
+            }
+            try {
+                int id = Integer.parseInt(sargs[0]);
+                boolean removed = rs.removePerson(id);
+                if (removed) {
+                    System.out.println("Student with ID " + id + " removed.");
+                } else {
+                    System.out.println("No person found with ID " + id + ".");
+                }
+            } catch (IllegalArgumentException e) {
+                System.out.println("Not removed: " + e.getMessage());
+            }
+            break;
+
+
         default: // includes "help" implicitilly
             printHelp();
             break;
@@ -57,8 +81,9 @@ public class RecordsCLI {
             System.err.println("Could not write to %s!!".formatted(dataFile));
         }
     }
+
     private static void printHelp() {
         System.out.println("Usage: java -jar StudentRecords.java <command> [args...]");
-        System.out.println("Commands: add, list, help");
+        System.out.println("Commands: add, list, remove, help");
     }
 }
