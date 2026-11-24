@@ -23,10 +23,10 @@ public class RecordsCLI {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(dataFile))) {
             rs = (RecordsSystem) ois.readObject();
         } catch (StreamCorruptedException e) {
-            System.err.println("%s is corrupt".formatted(dataFile));
+            printErr("%s is corrupt".formatted(dataFile));
             return;
         } catch (InvalidClassException e) {
-            System.err.println("%s is an invalid class file (did the code update?)".formatted(dataFile));
+            printErr("%s is an invalid class file (did the code update?)".formatted(dataFile));
             return;
         } catch (ClassNotFoundException | IOException e) {
             rs = new RecordsSystem();
@@ -78,12 +78,16 @@ public class RecordsCLI {
             oos.writeObject(rs);
             oos.close();
         } catch (IOException e) {
-            System.err.println("Could not write to %s!!".formatted(dataFile));
+            printErr("could not write to %s".formatted(dataFile));
         }
     }
 
     private static void printHelp() {
         System.out.println("Usage: java -jar StudentRecords.java <command> [args...]");
         System.out.println("Commands: add, list, remove, help");
+    }
+
+    private static void printErr(String e) {
+        System.err.println("\033[1;31mError:\033[0;31m %s\0330m".formatted(e));
     }
 }
