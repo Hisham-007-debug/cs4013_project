@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 public class RecordsSystem implements Serializable {
     private Set<Person> people;
+    private Set<Module> modules;
     private Set<Programme> programmes;
 
     public RecordsSystem() {
@@ -45,6 +46,11 @@ public class RecordsSystem implements Serializable {
             .map(s -> (Professor)s)
             .collect(Collectors.toSet());
     }
+
+    public Set<Module> getModules() {
+        return modules;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("Records System\n");

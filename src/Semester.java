@@ -1,18 +1,62 @@
 import java.io.Serializable;
 
-public class Semester implements Serializable {
-    public enum Terms { AUTUMN, SPRING, SUMMER }
+public class Semester implements Serializable, Comparable<Semester> {
+    public enum Terms {
+        AUTUMN(0),
+        SPRING(1),
+        SUMMER(2);
+        public final int order;
 
-    private int year;
-    private Terms term;
+        Terms(int order) {
+            this.order = order;
+        }
+    }
+    public enum YearStyle { ABSOLUTE, RELATIVE }
 
-    public Semester(int year, Terms term) {
+    public final int year;
+    public final YearStyle style;
+    public final Terms term;
+
+    public Semester(int year, YearStyle style, Terms term) {
         this.year = year;
+        this.style = style;
         this.term = term;
     }
+
     @Override
     public String toString() {
-        String name = term.name().charAt(0) + term.name().substring(1).toLowerCase();
-        return "%s %d".formatted(name, year);
+        String format = "";
+        char sem = ' ';
+
+        switch (style) {
+        case ABSOLUTE:
+            format = "SEM%c %d";
+            break;
+        case RELATIVE:
+            format = "Y%2$d SEM%1$c";
+            break;
+        }
+
+        switch (term) {
+        case AUTUMN:
+            sem = '1';
+            break;
+        case SPRING:
+            sem = '2';
+            break;
+        case SUMMER:
+            sem = 'S';
+            break;
+        }
+
+        return format.formatted(sem, year);
+    }
+
+    @Override
+    public int compareTo(Semester o) {
+        if (year != o.year) {
+            return ((Integer)year).compareTo((Integer)o.year);
+        }
+        return ((Integer)term.order).compareTo((Integer)o.term.order);
     }
 }
