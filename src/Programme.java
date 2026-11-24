@@ -18,6 +18,10 @@ public class Programme implements Serializable {
         this.modules = modules;
     }
 
+    public int getCode(){
+        return code;
+    }
+
     public void removeStudent(Student student) {
         students.remove(student);
     }

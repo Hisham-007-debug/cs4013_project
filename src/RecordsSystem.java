@@ -47,6 +47,25 @@ public class RecordsSystem implements Serializable {
             .collect(Collectors.toSet());
     }
 
+    public void removeProgramme(int code){
+        programmes.removeIf(prog -> prog.getCode() == code);
+    }
+
+    public boolean addProgramme(Programme programme){
+        if (programmes.stream()
+            .noneMatch(prog -> prog.getCode() == programme.getCode())) {
+            return programmes.add(programme);
+        }
+        return false;
+    }
+
+    public Programme getProgramme(int code){
+        return programmes.stream()
+            .filter(prog -> prog.getCode() == code)
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("This " + code + " does not exist"));
+    }
+
     public Set<Module> getModules() {
         return modules;
     }
