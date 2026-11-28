@@ -1,10 +1,11 @@
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Optional;
 
 public class RecordsCLI {
     public static void main(String[] args) {
         if (args.length < 1) {
-            printHelp();
+            printHelp(args);
             return;
         }
 
@@ -19,11 +20,66 @@ public class RecordsCLI {
             return;
         }
 
-        // TODO: actual implementation
-        // current is just placeholder for testing (de)ser
         switch (command) {
         case "add":
-            rs.addPerson(new Student(Integer.parseInt(sargs[0]), sargs[1], sargs[2], null, Integer.parseInt(sargs[4])));
+            try {
+                String scommand = sargs[0].toLowerCase();
+                String[] ssargs = Arrays.copyOfRange(sargs, 1, sargs.length);
+                switch (scommand) {
+                case "student":
+                    if (ssargs.length != 5) {
+                        printHelp(args);
+                        break;
+                    }
+                    rs.addPerson(new Student(Integer.parseInt(ssargs[0]),
+                                             ssargs[1],
+                                             ssargs[2],
+                                             ssargs[3].toLowerCase().equals("null") ? null : rs.getProgramme(Integer.parseInt(ssargs[3])),
+                                             Integer.parseInt(ssargs[4])));
+                    break;
+                case "professor":
+                    if (ssargs.length != 3) {
+                        printHelp(args);
+                        break;
+                    }
+                    rs.addPerson(new Professor(ssargs[1], ssargs[2], Integer.parseInt(ssargs[0])));
+                    break;
+                case "programme":
+                    if (tryGet(ssargs, 0).orElse("").toLowerCase().equals("module")) {
+                        if (ssargs.length != 5) {
+                            printHelp(args);
+                            break;
+                        }
+                        rs.getProgramme(Integer.parseInt(ssargs[1]))
+                            .addModule(Integer.parseInt(ssargs[3]), Semester.Terms.fromInt(Integer.parseInt(ssargs[4])), rs.getModule(ssargs[2]));
+                    }
+                    if (ssargs.length != 3) {
+                        printHelp(args);
+                        break;
+                    }
+                    rs.addProgramme(new Programme(Integer.parseInt(ssargs[0]), ssargs[1], rs.getProfessor(Integer.parseInt(ssargs[2]))));
+                    break;
+                case "module":
+                    if (ssargs.length != 4) {
+                        printHelp(args);
+                        break;
+                    }
+                    rs.addModule(new Module(ssargs[0], ssargs[1], rs.getProfessor(Integer.parseInt(ssargs[2])), Integer.parseInt(ssargs[3])));
+                    break;
+                case "grade":
+                    if (ssargs.length != 3) {
+                        printHelp(args);
+                        break;
+                    }
+                    rs.getStudent(Integer.parseInt(ssargs[0])).addResult(rs.getModule(ssargs[1]), new Grade(Float.parseFloat(ssargs[2])));
+                    break;
+                default:
+                    printHelp(args);
+                    break;
+                }
+            } catch (IndexOutOfBoundsException e) {
+                printHelp(args);
+            }
             break;
         case "list":
             System.out.println(Arrays.toString(rs.getStudents().toArray()));
@@ -49,10 +105,11 @@ public class RecordsCLI {
                 System.out.println("Not removed: " + e.getMessage());
             }
             break;
-
-
-        default: // includes "help" implicitilly
-            printHelp();
+        case "help":
+            printHelp(sargs);
+            break;
+        default:
+            printHelp(args);
             break;
         }
 
@@ -63,9 +120,56 @@ public class RecordsCLI {
         }
     }
 
-    private static void printHelp() {
-        System.out.println("Usage: java -jar StudentRecords.java <command> [args...]");
-        System.out.println("Commands: add, list, remove, help");
+    private static <T> Optional<T> tryGet(T[] arr, int i) {
+        return i < 0 || i >= arr.length ? Optional.empty() : Optional.of(arr[i]);
+    }
+
+    private static void printHelp(String[] command) {
+        switch (tryGet(command, 0).orElse("").toLowerCase()) {
+        case "add":
+            switch (tryGet(command, 1).orElse("").toLowerCase()) {
+            case "student":
+                System.out.println("Usage: add student <id> <name> <email> <programme code> <year of study>");
+                System.out.println("Programme code can be left out by typing \"null\"");
+                System.out.println("Example: add student 12345678 \"John Doe\" 12345678@studentmail.ul.ie null 4");
+                break;
+            case "professor":
+                System.out.println("Usage: add professor <id> <name> <email>");
+                System.out.println("Example: add professor 1234 \"Jane Doe\" jane.doe@ul.ie");
+                break;
+            case "programme":
+                System.out.println("Usage 1: add programme <code> <name> <course head id>");
+                System.out.println("Example: add programme 121 \"Computer Science\" 1234");
+                System.out.println();
+                System.out.println("Usage 2: add programme module <course code> <module code> <year> <semester>");
+                System.out.println("The semesters are: 1 for Autumn, 2 for Spring, 3 for Summer");
+                System.out.println("Example: add programme module 121 CS4004 2 1");
+                break;
+            case "module":
+                System.out.println("Usage: add module <code> <name> <module head id> <credits>");
+                System.out.println("Example: add module CS4004 \"Object Oriented Development\" 1234 6");
+                break;
+            case "grade":
+                System.out.println("Usage: add grade <student id> <module code> <grade %>");
+                System.out.println("Example: add grade 12345678 CS4004 71.99");
+                break;
+            default:
+                System.out.println("Usage: add <student/professor/programme [module]/module/grade> <details...>");
+                System.out.println("Try: \"help add <type>\" for more info");
+                break;
+            }
+            break;
+        default:
+            System.out.println("Usage: java -jar StudentRecords.java <command> [args...]");
+            System.out.println("Commands:");
+            System.out.println(" add    - Add new data");
+            System.out.println(" update - Update existing data");
+            System.out.println(" list   - List data");
+            System.out.println(" remove - Remove data");
+            System.out.println(" help   - Help for commands");
+            System.out.println("Try: \"help add\" for help about the add command");
+            break;
+        }
     }
 
     private static void printErr(String e) {

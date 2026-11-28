@@ -25,7 +25,7 @@ public class RecordsSystem {
         modules = new HashSet<>();
     }
 
-    public void addPerson(Person person) {
+    public void addPerson(Person person) throws IllegalArgumentException {
         if (people //
                 .parallelStream()
                 .anyMatch(p -> p.getId() == person.getId())) {
@@ -50,7 +50,7 @@ public class RecordsSystem {
             .collect(Collectors.toSet());
     }
 
-    public Student getStudent(int id) {
+    public Student getStudent(int id) throws IllegalArgumentException {
         return getStudents() //
             .parallelStream()
             .filter(s -> s.getId() == id)
@@ -58,7 +58,7 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Student %s does not exist".formatted(id)));
     }
 
-    public Professor getProfessor(int id) {
+    public Professor getProfessor(int id) throws IllegalArgumentException {
         return getProfessors() //
             .parallelStream()
             .filter(p -> p.getId() == id)
@@ -76,7 +76,7 @@ public class RecordsSystem {
         return false;
     }
 
-    public void addModule(Module module) {
+    public void addModule(Module module) throws IllegalArgumentException {
         if (modules //
                 .parallelStream()
                 .anyMatch(m -> m.getCode() == module.getCode())) {
@@ -89,7 +89,7 @@ public class RecordsSystem {
         return modules;
     }
 
-    public Module getModule(String code) {
+    public Module getModule(String code) throws IllegalArgumentException {
         return modules //
             .parallelStream()
             .filter(m -> m.getCode().equals(code))
@@ -97,7 +97,7 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Module %s does not exist".formatted(code)));
     }
 
-    public void addProgramme(Programme programme) {
+    public void addProgramme(Programme programme) throws IllegalArgumentException {
         if (programmes //
                 .parallelStream()
                 .anyMatch(prog -> prog.getCode() == programme.getCode())) {
@@ -110,7 +110,7 @@ public class RecordsSystem {
         return programmes;
     }
 
-    public Programme getProgramme(int code) {
+    public Programme getProgramme(int code) throws IllegalArgumentException {
         return programmes //
             .parallelStream()
             .filter(prog -> prog.getCode() == code)
@@ -120,6 +120,11 @@ public class RecordsSystem {
 
     public void removeProgramme(int code) {
         programmes.removeIf(prog -> prog.getCode() == code);
+        getStudents().parallelStream().forEach(s -> {
+            if (s.getProgramme().getCode() == code) {
+                s.enrol(null);
+            }
+        });
     }
 
     public void serialize() throws IOException {
@@ -189,7 +194,7 @@ public class RecordsSystem {
         // relational
         deserialize_helper("data/grades.csv",
                            new String[] {"student", "module", "result"},
-                           r -> rs.getStudent(Integer.parseInt(r.get("student"))).setResult(rs.getModule(r.get("module")), new Grade(Float.parseFloat(r.get("result")))));
+                           r -> rs.getStudent(Integer.parseInt(r.get("student"))).addResult(rs.getModule(r.get("module")), new Grade(Float.parseFloat(r.get("result")))));
         deserialize_helper("data/programme_modules.csv",
                            new String[] {"programme", "module", "year", "semester"},
                            r

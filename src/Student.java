@@ -23,8 +23,8 @@ public class Student extends Person {
         return yearOfStudy;
     }
 
-    public void setResult(Module module, Grade grade) {
-        results.put(module, grade);
+    public void addResult(Module module, Grade grade) {
+        results.putIfAbsent(module, grade);
     }
 
     public HashMap<Module, Grade> getResults() {
