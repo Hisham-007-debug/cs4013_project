@@ -85,9 +85,7 @@ public class RecordsSystem {
         modules.add(module);
     }
 
-    public Set<Module> getModules() {
-        return modules;
-    }
+    public Set<Module> getModules() { return modules; }
 
     public Module getModule(String code) throws IllegalArgumentException {
         return modules //
@@ -117,9 +115,7 @@ public class RecordsSystem {
         programmes.add(programme);
     }
 
-    public Set<Programme> getProgrammes() {
-        return programmes;
-    }
+    public Set<Programme> getProgrammes() { return programmes; }
 
     public Programme getProgramme(int code) throws IllegalArgumentException {
         return programmes //
@@ -155,12 +151,17 @@ public class RecordsSystem {
 
         // relations
         serialize_helper("data/grades.csv",
-                         new String[] {"student", "module", "result"},
+                         new String[] {"student", "module", "result", "year", "semester"},
                          getStudents()
                              .parallelStream()
                              .flatMap(s -> s.getResults().entrySet().parallelStream().map(e -> Map.entry(s, e))) // Map entries are the closest i have to tuples
                              .collect(Collectors.toSet()),
-                         e -> new Object[] {e.getKey().getId(), e.getValue().getKey().getCode(), e.getValue().getValue().getResult()}); // why can't java just have tuples
+                         e
+                         -> new Object[] {e.getKey().getId(),
+                                          e.getValue().getKey().getCode(),
+                                          e.getValue().getValue().getResult(),
+                                          e.getValue().getValue().getSemester().year,
+                                          e.getValue().getValue().getSemester().term}); // why can't java just have tuples
         serialize_helper(
             "data/programme_modules.csv",
             new String[] {"programme", "module", "year", "semester"},
@@ -203,9 +204,13 @@ public class RecordsSystem {
                                                        Integer.parseInt(r.get("year")))));
 
         // relational
-        deserialize_helper("data/grades.csv",
-                           new String[] {"student", "module", "result"},
-                           r -> rs.getStudent(Integer.parseInt(r.get("student"))).addResult(rs.getModule(r.get("module")), new Grade(Float.parseFloat(r.get("result")))));
+        deserialize_helper(
+            "data/grades.csv",
+            new String[] {"student", "module", "result", "year", "semester"},
+            r
+            -> rs.getStudent(Integer.parseInt(r.get("student")))
+                   .addResult(rs.getModule(r.get("module")),
+                              new Grade(Float.parseFloat(r.get("result")), Integer.parseInt(r.get("year")), Semester.Terms.fromInt(Integer.parseInt(r.get("semester"))))));
         deserialize_helper("data/programme_modules.csv",
                            new String[] {"programme", "module", "year", "semester"},
                            r

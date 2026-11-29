@@ -24,11 +24,12 @@ public class Student extends Person {
     }
 
     // force-overwrite an existing grade
-    public boolean updateResult(Module module, Grade grade) {
+    public boolean updateResult(Module module, float grade) {
         if (!results.containsKey(module)) {
             return false;
         }
-        results.put(module, grade);
+        var g = results.get(module);
+        results.put(module, new Grade(grade, g.getSemester().year, g.getSemester().term));
         return true;
     }
 

@@ -68,11 +68,13 @@ public class RecordsCLI {
                     rs.addModule(new Module(ssargs[0], ssargs[1], rs.getProfessor(Integer.parseInt(ssargs[2])), Integer.parseInt(ssargs[3])));
                     break;
                 case "grade":
-                    if (ssargs.length != 3) {
+                    if (ssargs.length != 5) {
                         printHelp(args);
                         break;
                     }
-                    rs.getStudent(Integer.parseInt(ssargs[0])).addResult(rs.getModule(ssargs[1]), new Grade(Float.parseFloat(ssargs[2])));
+                    rs.getStudent(Integer.parseInt(ssargs[0]))
+                        .addResult(rs.getModule(ssargs[1]),
+                                   new Grade(Float.parseFloat(ssargs[2]), Integer.parseInt(ssargs[3]), Semester.Terms.fromInt(Integer.parseInt(ssargs[4]))));
                     break;
                 default:
                     printHelp(args);
@@ -157,7 +159,7 @@ public class RecordsCLI {
                         try {
                             Student st = rs.getStudent(Integer.parseInt(ssargs[0]));
                             Module m = rs.getModule(ssargs[1]);
-                            st.updateResult(m, new Grade(Float.parseFloat(ssargs[2])));
+                            st.updateResult(m, Float.parseFloat(ssargs[2]));
                         } catch (IllegalArgumentException e) {
                             printErr(e.getMessage());
                         }
@@ -312,7 +314,7 @@ public class RecordsCLI {
                 System.out.println("Example: add module CS4004 \"Object Oriented Development\" 1234 6");
                 break;
             case "grade":
-                System.out.println("Usage: add grade <student id> <module code> <grade %>");
+                System.out.println("Usage: add grade <student id> <module code> <grade %> <year> <semester>");
                 System.out.println("Example: add grade 12345678 CS4004 71.99");
                 break;
             default:
