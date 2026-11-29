@@ -97,6 +97,17 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Module %s does not exist".formatted(code)));
     }
 
+    public boolean removeModule(String code) {
+        try {
+            var mod = getModule(code);
+            programmes.parallelStream().forEach(p -> p.removeModule(code));
+            getStudents().parallelStream().forEach(s -> s.removeResult(mod));
+            return modules.remove(mod);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
     public void addProgramme(Programme programme) throws IllegalArgumentException {
         if (programmes //
                 .parallelStream()
@@ -118,13 +129,13 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Programme %s does not exist".formatted(code)));
     }
 
-    public void removeProgramme(int code) {
-        programmes.removeIf(prog -> prog.getCode() == code);
+    public boolean removeProgramme(int code) {
         getStudents().parallelStream().forEach(s -> {
             if (s.getProgramme().getCode() == code) {
                 s.enrol(null);
             }
         });
+        return programmes.removeIf(prog -> prog.getCode() == code);
     }
 
     public void serialize() throws IOException {

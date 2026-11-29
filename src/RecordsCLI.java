@@ -52,6 +52,7 @@ public class RecordsCLI {
                         }
                         rs.getProgramme(Integer.parseInt(ssargs[1]))
                             .addModule(Integer.parseInt(ssargs[3]), Semester.Terms.fromInt(Integer.parseInt(ssargs[4])), rs.getModule(ssargs[2]));
+                        break;
                     }
                     if (ssargs.length != 3) {
                         printHelp(args);
@@ -89,20 +90,98 @@ public class RecordsCLI {
             break;
 
         case "remove":
-            if (sargs.length < 1) {
-                System.out.println("Usage: remove <id>");
-                break;
-            }
             try {
-                int id = Integer.parseInt(sargs[0]);
-                boolean removed = rs.removePerson(id);
-                if (removed) {
-                    System.out.println("Student with ID " + id + " removed.");
-                } else {
-                    System.out.println("No person found with ID " + id + ".");
+                String scommand = sargs[0].toLowerCase();
+                String[] ssargs = Arrays.copyOfRange(sargs, 1, sargs.length);
+                switch (scommand) {
+                case "student":
+                    if (ssargs.length != 1) {
+                        printHelp(args);
+                        break;
+                    }
+                    try {
+                        rs.getStudent(Integer.parseInt(ssargs[0]));
+                    } catch (IllegalArgumentException e) {
+                        printErr("Student does not exist");
+                        break;
+                    }
+                    rs.removePerson(Integer.parseInt(ssargs[0]));
+                    break;
+                case "professor":
+                    if (ssargs.length != 1) {
+                        printHelp(args);
+                        break;
+                    }
+                    try {
+                        rs.getProfessor(Integer.parseInt(ssargs[0]));
+                    } catch (IllegalArgumentException e) {
+                        printErr("Professor does not exist");
+                        break;
+                    }
+                    rs.removePerson(Integer.parseInt(ssargs[0]));
+                case "programme":
+                    if (tryGet(ssargs, 0).orElse("").toLowerCase().equals("module")) {
+                        if (ssargs.length != 3) {
+                            printHelp(args);
+                            break;
+                        }
+                        try {
+                            rs.getProgramme(Integer.parseInt(ssargs[1]));
+                        } catch (IllegalArgumentException e) {
+                            printErr("Programme does not exist");
+                            break;
+                        }
+                        if (!rs.getProgramme(Integer.parseInt(ssargs[1])).removeModule(ssargs[2])) {
+                            printErr("Module not in programme");
+                        }
+                        break;
+                    }
+                    if (ssargs.length != 1) {
+                        printHelp(args);
+                        break;
+                    }
+                    if (!rs.removeProgramme(Integer.parseInt(ssargs[0]))) {
+                        printErr("Programme does not exist");
+                    }
+                    break;
+                case "module":
+                    if (ssargs.length != 1) {
+                        printHelp(args);
+                        break;
+                    }
+                    if (!rs.removeModule(ssargs[0])) {
+                        printErr("Module does not exist");
+                    }
+                    break;
+                case "grade":
+                    if (ssargs.length != 2) {
+                        printHelp(args);
+                        break;
+                    }
+                    Student s;
+                    Module m;
+                    try {
+                        s = rs.getStudent(Integer.parseInt(ssargs[0]));
+                    } catch (IllegalArgumentException e) {
+                        printErr("Student does not exist");
+                        break;
+                    }
+                    try {
+                        m = rs.getModule(ssargs[0]);
+                    } catch (IllegalArgumentException e) {
+                        printErr("Student does not exist");
+                        break;
+                    }
+                    if (!s.removeResult(m)) {
+                        printErr("Student did not have result in module");
+                    }
+                    break;
+                default:
+                    printHelp(args);
+                    break;
                 }
-            } catch (IllegalArgumentException e) {
-                System.out.println("Not removed: " + e.getMessage());
+            } catch (IndexOutOfBoundsException e) {
+                printHelp(args);
             }
             break;
         case "help":
@@ -138,12 +217,13 @@ public class RecordsCLI {
                 System.out.println("Example: add professor 1234 \"Jane Doe\" jane.doe@ul.ie");
                 break;
             case "programme":
-                System.out.println("Usage 1: add programme <code> <name> <course head id>");
-                System.out.println("Example: add programme 121 \"Computer Science\" 1234");
+                System.out.println("Usage: add programme <code> <name> <course head id>");
+                System.out.println("       add programme module <course code> <module code> <year> <semester>");
                 System.out.println();
-                System.out.println("Usage 2: add programme module <course code> <module code> <year> <semester>");
                 System.out.println("The semesters are: 1 for Autumn, 2 for Spring, 3 for Summer");
-                System.out.println("Example: add programme module 121 CS4004 2 1");
+                System.out.println();
+                System.out.println("Examples: add programme 121 \"Computer Science\" 1234");
+                System.out.println("          add programme module 121 CS4004 2 1");
                 break;
             case "module":
                 System.out.println("Usage: add module <code> <name> <module head id> <credits>");
@@ -158,6 +238,17 @@ public class RecordsCLI {
                 System.out.println("Try: \"help add <type>\" for more info");
                 break;
             }
+            break;
+        case "remove":
+            System.out.println("Usage: remove <student/professor/programme/module> <id>");
+            System.out.println("       remove programme module <course code> <module code>");
+            System.out.println("       remove grade <student id> <module code>");
+            System.out.println();
+            System.out.println("WARNING: removing programmes or modules will remove ALL references, including past grades");
+            System.out.println("         if a module is no longer offered, remove \"programme module\" specifically");
+            System.out.println();
+            System.out.println("Examples: remove student 12345678");
+            System.out.println("          remove grade 12345678 CS4004");
             break;
         default:
             System.out.println("Usage: java -jar StudentRecords.java <command> [args...]");

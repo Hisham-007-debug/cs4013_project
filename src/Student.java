@@ -31,6 +31,10 @@ public class Student extends Person {
         return results;
     }
 
+    public boolean removeResult(Module module) {
+        return results.remove(module) != null;
+    }
+
     public void enrol(Programme programme) {
         if (this.programme != null) {
             this.programme.removeStudent(this);

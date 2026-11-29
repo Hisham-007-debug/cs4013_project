@@ -49,11 +49,12 @@ public class Programme {
         modules.get(sem).add(mod);
     }
 
-    public void removeModule(String code) {
-        modules //
+    public boolean removeModule(String code) {
+        return modules //
             .values()
             .parallelStream()
-            .forEach(ms -> ms.removeIf(m -> m.getCode().equals(code)));
+            .map(ms -> ms.removeIf(m -> m.getCode().equals(code)))
+            .anyMatch(b -> b);
     }
 
     public Map<Semester, Set<Module>> getModules() {
