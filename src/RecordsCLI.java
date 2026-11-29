@@ -101,6 +101,61 @@ public class RecordsCLI {
                 break;
             }
 
+            String listType = sargs[0].toLowerCase();
+            String[] listArgs = Arrays.copyOfRange(sargs, 1, sargs.length);
+            switch (listType) {
+
+                // if the command is "list students"
+                case "student":
+
+                    // checks incase there is more than "students", if so print help args
+                    if (listArgs.length != 0) {
+                        printHelp(args);
+                        break;
+                    }
+
+                    // this just prints each student in the loop
+                    for (Student s : rs.getStudents()) {
+                        System.out.println(s);
+                    }
+                    break;
+                case "programme":
+
+                    if (listArgs.length != 0) {
+                        printHelp(args);
+                        break;
+                    }
+
+                    for (Programme p : rs.getProgrammes()) {
+                        System.out.println(p);
+                    }
+                    break;
+                case "module":
+
+                    if (listArgs.length != 0) {
+                        printHelp(args);
+                        break;
+                    }
+
+                    for (Module m : rs.getModules()) {
+                        System.out.println(m);
+                    }
+                    break;
+                case "professor":
+
+                    if (listArgs.length != 0) {
+                        printHelp(args);
+                        break;
+                    }
+
+                    for (Professor p : rs.getProfessors()) {
+                        System.out.println(p);
+                    }
+                    break;
+                default:
+                    printHelp(args);
+                    break;
+            }
             break;
         case "update":
             try {
