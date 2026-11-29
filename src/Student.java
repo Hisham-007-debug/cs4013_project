@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.HashMap;
 
 public class Student extends Person {
@@ -82,5 +83,34 @@ public class Student extends Person {
             return 0;
         }
         return totalPoints / totalCredits;
+    }
+    public double calculateSemesterQca(List<Module> semesterModules){
+        double totalPoints = 0;
+        int totalCredits = 0;
+        for (Module module: semesterModules) {
+            Grade grade = results.get(module);
+            if(grade != null){
+                int credits = module.getCredits();
+                double gradePoints = grade.getQcaPoints();
+                totalPoints = totalPoints + credits * gradePoints;
+                totalCredits = totalCredits + credits;
+            }
+        }
+        if (totalCredits == 0) {
+            return 0;
+        }
+        return totalPoints / totalCredits;
+    }
+    public String getProgressionStatus(){
+        if(results.isEmpty()){
+            return "No results";
+        }
+        double qca = calculateQca();
+
+        if(qca >= 2.0){
+            return "Progress";
+        }else{
+            return "Repeat";
+        }
     }
 }
