@@ -67,4 +67,20 @@ public class Student extends Person {
         // TODO: replace this placeholder
         return "%08d %s <%s>".formatted(id, name, email);
     }
+
+    public double calculateQca(){
+        double totalPoints = 0;
+        int totalCredits = 0;
+        for (Module module : results.keySet()) {
+            Grade grade = results.get(module);
+            int credits = module.getCredits();
+            double gradePoints = grade.getQcaPoints();
+            totalPoints = totalPoints + credits * gradePoints;
+            totalCredits = totalCredits + credits;
+        }
+        if (totalCredits == 0) {
+            return 0;
+        }
+        return totalPoints / totalCredits;
+    }
 }
