@@ -85,7 +85,9 @@ public class RecordsSystem {
         modules.add(module);
     }
 
-    public Set<Module> getModules() { return modules; }
+    public Set<Module> getModules() {
+        return modules;
+    }
 
     public Module getModule(String code) throws IllegalArgumentException {
         return modules //
@@ -115,7 +117,9 @@ public class RecordsSystem {
         programmes.add(programme);
     }
 
-    public Set<Programme> getProgrammes() { return programmes; }
+    public Set<Programme> getProgrammes() {
+        return programmes;
+    }
 
     public Programme getProgramme(int code) throws IllegalArgumentException {
         return programmes //
@@ -161,7 +165,7 @@ public class RecordsSystem {
                                           e.getValue().getKey().getCode(),
                                           e.getValue().getValue().getResult(),
                                           e.getValue().getValue().getSemester().year,
-                                          e.getValue().getValue().getSemester().term}); // why can't java just have tuples
+                                          e.getValue().getValue().getSemester().term.order}); // why can't java just have tuples
         serialize_helper(
             "data/programme_modules.csv",
             new String[] {"programme", "module", "year", "semester"},
