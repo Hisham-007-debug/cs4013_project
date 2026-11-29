@@ -83,12 +83,23 @@ public class RecordsCLI {
             }
             break;
         case "list":
-            System.out.println(Arrays.toString(rs.getStudents().toArray()));
-            System.out.println(Arrays.toString(rs.getProfessors().toArray()));
-            System.out.println(Arrays.toString(rs.getModules().toArray()));
-            System.out.println(Arrays.toString(rs.getProgrammes().toArray()));
-            break;
+            if(sargs.length == 0) {
+                for (Student s : rs.getStudents()) {
+                    System.out.println(s);
+                }
+                for (Professor p : rs.getProfessors()) {
+                    System.out.println(p);
+                }
+                for (Module m : rs.getModules()) {
+                    System.out.println(m);
+                }
+                for (Programme p : rs.getProgrammes()) {
+                    System.out.println(p.getCode() + " " + p.getName());
+                }
+                break;
+            }
 
+            break;
         case "update":
             try {
                 String scommand = sargs[0].toLowerCase();
@@ -201,6 +212,7 @@ public class RecordsCLI {
                         break;
                     }
                     rs.removePerson(Integer.parseInt(ssargs[0]));
+                    break;
                 case "programme":
                     if (tryGet(ssargs, 0).orElse("").toLowerCase().equals("module")) {
                         if (ssargs.length != 3) {
