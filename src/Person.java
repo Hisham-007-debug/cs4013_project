@@ -14,6 +14,21 @@ public class Person {
             throw new IllegalArgumentException("This is not a valid Email Account.");
         }
     }
+
+    public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name must not be empty.");
+        }
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        if (email == null || email.isBlank() || !email.contains("@")) {
+            throw new IllegalArgumentException("This is not a valid Email Account.");
+        }
+        this.email = email;
+    }
+
     public String getName() {
         return name;
     }
@@ -25,6 +40,7 @@ public class Person {
     public int getId() {
         return id;
     }
+
     @Override
     public String toString() {
         return "%s %s (ID: %08d) <%s>".formatted(getClass().getSimpleName(), name, id, email);

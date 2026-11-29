@@ -15,6 +15,23 @@ public class Student extends Person {
         results = new HashMap<>();
     }
 
+    public void setProgramme(Programme programme) {
+        enrol(programme);
+    }
+
+    public void setYearOfStudy(int yearOfStudy) {
+        this.yearOfStudy = yearOfStudy;
+    }
+
+    // force-overwrite an existing grade
+    public boolean updateResult(Module module, Grade grade) {
+        if (!results.containsKey(module)) {
+            return false;
+        }
+        results.put(module, grade);
+        return true;
+    }
+
     public Programme getProgramme() {
         return programme;
     }

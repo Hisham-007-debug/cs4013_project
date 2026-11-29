@@ -13,6 +13,18 @@ public class Module {
         this.credits = credits;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setModuleHead(Professor moduleHead) {
+        this.moduleHead = moduleHead;
+    }
+
+    public void setCredits(int credits) {
+        this.credits = credits;
+    }
+
     public String getCode() {
         return code;
     }

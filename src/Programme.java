@@ -19,6 +19,14 @@ public class Programme {
         modules = new HashMap<>();
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCourseHead(Professor courseHead) {
+        this.courseHead = courseHead;
+    }
+
     public int getCode() {
         return code;
     }

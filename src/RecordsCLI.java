@@ -89,6 +89,88 @@ public class RecordsCLI {
             System.out.println(Arrays.toString(rs.getProgrammes().toArray()));
             break;
 
+        case "update":
+            try {
+                String scommand = sargs[0].toLowerCase();
+                String[] ssargs = Arrays.copyOfRange(sargs, 1, sargs.length);
+                switch (scommand) {
+                    case "student":
+                        if (ssargs.length != 5) {
+                            printHelp(args);
+                            break;
+                        }
+                        try {
+                            Student st = rs.getStudent(Integer.parseInt(ssargs[0]));
+                            st.setName(ssargs[1]);
+                            st.setEmail(ssargs[2]);
+                            st.setProgramme(ssargs[3].toLowerCase().equals("null") ? null : rs.getProgramme(Integer.parseInt(ssargs[3])));
+                            st.setYearOfStudy(Integer.parseInt(ssargs[4]));
+                        } catch (IllegalArgumentException e) {
+                            printErr(e.getMessage());
+                        }
+                        break;
+                    case "professor":
+                        if (ssargs.length != 3) {
+                            printHelp(args);
+                            break;
+                        }
+                        try {
+                            Professor p = rs.getProfessor(Integer.parseInt(ssargs[0]));
+                            p.setName(ssargs[1]);
+                            p.setEmail(ssargs[2]);
+                        } catch (IllegalArgumentException e) {
+                            printErr(e.getMessage());
+                        }
+                        break;
+                    case "programme":
+                        if (ssargs.length != 3) {
+                            printHelp(args);
+                            break;
+                        }
+                        try {
+                            Programme prog = rs.getProgramme(Integer.parseInt(ssargs[0]));
+                            prog.setName(ssargs[1]);
+                            prog.setCourseHead(rs.getProfessor(Integer.parseInt(ssargs[2])));
+                        } catch (IllegalArgumentException e) {
+                            printErr(e.getMessage());
+                        }
+                        break;
+                    case "module":
+                        if (ssargs.length != 4) {
+                            printHelp(args);
+                            break;
+                        }
+                        try {
+                            Module m = rs.getModule(ssargs[0]);
+                            m.setName(ssargs[1]);
+                            m.setModuleHead(rs.getProfessor(Integer.parseInt(ssargs[2])));
+                            m.setCredits(Integer.parseInt(ssargs[3]));
+                        } catch (IllegalArgumentException e) {
+                            printErr(e.getMessage());
+                        }
+                        break;
+                    case "grade":
+                        if (ssargs.length != 3) {
+                            printHelp(args);
+                            break;
+                        }
+                        try {
+                            Student st = rs.getStudent(Integer.parseInt(ssargs[0]));
+                            Module m = rs.getModule(ssargs[1]);
+                            st.updateResult(m, new Grade(Float.parseFloat(ssargs[2])));
+                        } catch (IllegalArgumentException e) {
+                            printErr(e.getMessage());
+                        }
+                        break;
+                    default:
+                        printHelp(args);
+                        break;
+                }
+            } catch (IndexOutOfBoundsException e) {
+                printHelp(args);
+            }
+            break;
+
         case "remove":
             try {
                 String scommand = sargs[0].toLowerCase();
@@ -249,6 +331,19 @@ public class RecordsCLI {
             System.out.println();
             System.out.println("Examples: remove student 12345678");
             System.out.println("          remove grade 12345678 CS4004");
+            break;
+        case "update":
+            System.out.println("Usage: update student <id> <name> <email> <programme code> <year of study>");
+            System.out.println("       update professor <id> <name> <email>");
+            System.out.println("       update programme <code> <name> <course head id>");
+            System.out.println("       update module <code> <name> <module head id> <credits>");
+            System.out.println("       update grade <student id> <module code> <grade %>");
+            System.out.println();
+            System.out.println("The record is identified by its id/code (which cannot be changed).");
+            System.out.println("Programme code can be set to \"null\" to unenrol the student.");
+            System.out.println();
+            System.out.println("Examples: update student 12345678 \"John Smith\" 12345678@studentmail.ul.ie 121 3");
+            System.out.println("          update grade 12345678 CS4004 82.5");
             break;
         default:
             System.out.println("Usage: java -jar StudentRecords.java <command> [args...]");
