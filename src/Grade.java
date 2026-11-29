@@ -2,20 +2,26 @@
 
 public class Grade {
     private float result; // Stores the original decimal
+    private Semester sem;
 
     public enum LetterGrades { A1, A2, B1, B2, B3, C1, C2, C3, D1, F }
 
-    Grade(float result) {
+    Grade(float result, int year, Semester.Terms term) {
         if (result > 100 || result < 0) {
             throw new IllegalArgumentException("Grade must be 0 - 100 (inclusive).");
         }
 
         this.result = result;
+        this.sem = new Semester(year, Semester.YearStyle.ABSOLUTE, term);
     }
 
     // Returns the original float
     public float getResult() {
         return result;
+    }
+
+    public Semester getSemester() {
+        return sem;
     }
 
     // Returns the new int
