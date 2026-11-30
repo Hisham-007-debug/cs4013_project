@@ -3,6 +3,11 @@ import java.util.Arrays;
 import java.util.Optional;
 
 public class RecordsCLI {
+    /**
+     * @param args the raw command line; {@code args[0]} is the command name
+     *             (add/update/list/remove/help) and the rest are its arguments.
+     *             An empty array prints help.
+     */
     public static void main(String[] args) {
         if (args.length < 1) {
             printHelp(args);
