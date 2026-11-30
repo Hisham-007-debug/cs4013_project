@@ -81,7 +81,12 @@ public class Grade {
             return LetterGrades.F;
         }
     }
-
+    /**
+     * Returns the QCA points for this grade's letter, for example A1 gives 4.0
+     * and B3 gives 2.8. Any letter that is not listed (an F) gives 0.0.
+     *
+     * @return the QCA points for this grade, from 0.0 to 4.0
+     */
     public double getQcaPoints() {
         LetterGrades grade = getGrade();
         switch (grade) {
