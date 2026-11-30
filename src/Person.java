@@ -15,6 +15,16 @@ public class Person {
      */
     protected final int id;
 
+    /**
+     * creates a person with a name, an email address and a unique ID.
+     *
+     * @param name  the person's name, which must not be null or blank
+     * @param email the person's email address, which must not be null or blank and must contain "@"
+     * @param id    the person's unique ID
+     *
+     * @throws IllegalArgumentException if the name is empty or the email is not valid
+     */
+
     Person(String name, String email, int id) throws IllegalArgumentException {
         this.name = name;
         this.email = email;

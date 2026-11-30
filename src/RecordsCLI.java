@@ -25,6 +25,7 @@ public class RecordsCLI {
         String command = args[0].toLowerCase();
 
         RecordsSystem rs;
+
         try {
             rs = RecordsSystem.deserialize();
         } catch (IOException e) {
@@ -113,24 +114,39 @@ public class RecordsCLI {
                 break;
             }
 
+            /**
+             * sargs is args without the first word, so for "list student" it holds just "student".
+             * listType is the first word left in sargs, lowercased, and decides which case runs.
+             * listArgs is anything typed after the type, and should be empty for list.
+             */
+
             String listType = sargs[0].toLowerCase();
             String[] listArgs = Arrays.copyOfRange(sargs, 1, sargs.length);
             switch (listType) {
 
-            // if the command is "list students"
-            case "student":
+                /**
+                 * handles "list student".
+                 * if anything extra is typed after "student", the help text is printed instead.
+                 * otherwise, every student is printed on its own line.
+                 */
+                case "student":
 
-                // checks incase there is more than "students", if so print help args
                 if (listArgs.length != 0) {
                     printHelp(args);
                     break;
                 }
 
-                // this just prints each student in the loop
                 for (Student s : rs.getStudents()) {
                     System.out.println(s);
                 }
                 break;
+
+                /**
+                 * handles "list programme".
+                 * if anything extra is typed after "programme", the help text is printed instead.
+                 * otherwise, every programme is printed using its toString, which spans several lines.
+                 */
+
             case "programme":
 
                 if (listArgs.length != 0) {
@@ -142,6 +158,13 @@ public class RecordsCLI {
                     System.out.println(p);
                 }
                 break;
+
+                /**
+                 * handles "list module".
+                 * if anything extra is typed after "module", the help text is printed instead.
+                 * otherwise, every module is printed on its own line.
+                 */
+
             case "module":
 
                 if (listArgs.length != 0) {
@@ -153,6 +176,13 @@ public class RecordsCLI {
                     System.out.println(m);
                 }
                 break;
+
+                /**
+                 * handles "list professor".
+                 * if anything extra is typed after "professor", the help text is printed instead.
+                 * otherwise, every professor is printed on its own line.
+                 */
+
             case "professor":
 
                 if (listArgs.length != 0) {
