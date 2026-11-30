@@ -395,6 +395,20 @@ public class RecordsCLI {
                 break;
             }
             break;
+        case "list":
+            System.out.println("Usage: list");
+            System.out.println("       list <student/professor/programme/module>");
+            System.out.println();
+            System.out.println("With no argument, lists every student, professor, module and programme.");
+            System.out.println("With a type argument, lists only records of that type.");
+            System.out.println();
+            System.out.println("Note: the type argument is case-insensitive and must be singular");
+            System.out.println("      (\"list student\", not \"list students\").");
+            System.out.println();
+            System.out.println("Examples: list");
+            System.out.println("          list student");
+            System.out.println("          list module");
+            break;
         case "remove":
             System.out.println("Usage: remove <student/professor/programme/module> <id>");
             System.out.println("       remove programme module <course code> <module code>");
