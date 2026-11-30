@@ -69,7 +69,13 @@ public class Student extends Person {
         // TODO: replace this placeholder
         return "%08d %s <%s>".formatted(id, name, email);
     }
-
+    /**
+     * Works out the student's overall QCA across every module they have a grade for.
+     * Each grade's points are weighted by the module's credits, so a module worth more
+     * credits counts for more.
+     *
+     * @return the overall QCA, or 0 if the student has no results
+     */
     public double calculateQca(){
         double totalPoints = 0;
         int totalCredits = 0;
@@ -85,6 +91,13 @@ public class Student extends Person {
         }
         return totalPoints / totalCredits;
     }
+    /**
+     * Works out the student's QCA for one semester, using only the modules given.
+     * Modules the student has no grade for are skipped.
+     *
+     * @param semesterModules the modules that belong to the semester
+     * @return the QCA for those modules, or 0 if the student has no grades in them
+     */
     public double calculateSemesterQca(List<Module> semesterModules){
         double totalPoints = 0;
         int totalCredits = 0;
@@ -102,6 +115,12 @@ public class Student extends Person {
         }
         return totalPoints / totalCredits;
     }
+    /**
+     * Decides whether the student can progress, based on their overall QCA.
+     * A QCA of 2.0 or more means "Progress", anything lower means "Repeat".
+     *
+     * @return "Progress", "Repeat", or "No results" if the student has no grades yet
+     */
     public String getProgressionStatus(){
         if(results.isEmpty()){
             return "No results";

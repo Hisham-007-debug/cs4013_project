@@ -67,6 +67,11 @@ public class Grade {
             default: return 0.0;
         }
     }
+    /**
+     * Returns the Grade as a short one-line description.
+     *
+     * @return the grade and result
+     */
     @Override
     public String toString() {
         return "%s (%d%%)".formatted(getGrade(), getTrueResult());

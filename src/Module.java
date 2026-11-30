@@ -41,6 +41,11 @@ public class Module {
         return credits;
     }
 
+    /**
+     * Returns the module as a short one-line description.
+     *
+     * @return the module code, name, credits and modulehead
+     */
     @Override
     public String toString() {
         return "%s %s (%d credits) - Module Head: %s".formatted(code, name, credits, moduleHead);

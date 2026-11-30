@@ -60,7 +60,6 @@ public class Semester implements Comparable<Semester> {
 
         return format.formatted(sem, year);
     }
-
     @Override
     public int compareTo(Semester o) {
         if (year != o.year) {

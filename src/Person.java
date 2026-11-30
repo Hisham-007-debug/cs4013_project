@@ -40,7 +40,12 @@ public class Person {
     public int getId() {
         return id;
     }
-
+    /**
+     * Returns the person as text, in the form
+     * {@code ClassName Name (ID: 00001234) <email>}.
+     *
+     * @return a one-line description of this person
+     */
     @Override
     public String toString() {
         return "%s %s (ID: %08d) <%s>".formatted(getClass().getSimpleName(), name, id, email);
