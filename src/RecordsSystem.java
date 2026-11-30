@@ -69,6 +69,12 @@ public class RecordsSystem {
     public boolean removePerson(int id) {
         for (Person p : people) {
             if (p.getId() == id) {
+                if (p instanceof Student) {
+                    programmes.parallelStream().forEach(pr -> pr.removeStudent((Student)p));
+                } else {
+                    programmes.parallelStream().filter(pr -> pr.getCourseHead().getId() == id).forEach(pr -> pr.setCourseHead(null));
+                    modules.parallelStream().filter(m -> m.getModuleHead().getId() == id).forEach(m -> m.setModuleHead(null));
+                }
                 people.remove(p);
                 return true;
             }
