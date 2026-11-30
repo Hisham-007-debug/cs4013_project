@@ -1,12 +1,23 @@
-
-
+/**
+ * A {@code Grade} for a single {@link Module}.
+ */
 public class Grade {
     private float result; // Stores the original decimal
     private Semester sem;
 
+    /**
+     * The letter buckets a grade can fall into.
+     */
     public enum LetterGrades { A1, A2, B1, B2, B3, C1, C2, C3, D1, F }
 
-    Grade(float result, int year, Semester.Terms term) {
+    /**
+     * Constructs a {@code Grade} with the given result, and semester.
+     *
+     * @param result the result of the Module, as a percentage between 0.0 and 100.0 inclusive
+     * @param year the year this grade is being awarded for
+     * @param term the semester this grade is being awarded for
+     */
+    public Grade(float result, int year, Semester.Terms term) {
         if (result > 100 || result < 0) {
             throw new IllegalArgumentException("Grade must be 0 - 100 (inclusive).");
         }
@@ -15,20 +26,38 @@ public class Grade {
         this.sem = new Semester(year, Semester.YearStyle.ABSOLUTE, term);
     }
 
-    // Returns the original float
+    /**
+     * Gets the percentage result as a {@link Float}.
+     *
+     * @return the original result
+     */
     public float getResult() {
         return result;
     }
 
+    /**
+     * Returns the {@link Semester} associated with this {@code Grade}.
+     *
+     * @return the associated semester
+     */
     public Semester getSemester() {
         return sem;
     }
 
-    // Returns the new int
+    /**
+     * Calculates the result rounded down to the nearest integer.
+     *
+     * @return the roudned result
+     */
     public int getTrueResult() {
         return (int)Math.floor(result);
     }
 
+    /**
+     * Calculates the {@link LetterGrades} for this {@code Result}.
+     *
+     * @return the calculated {@link LetterGrades}
+     */
     public LetterGrades getGrade() {
         if (result >= 80) {
             return LetterGrades.A1;
@@ -52,7 +81,8 @@ public class Grade {
             return LetterGrades.F;
         }
     }
-    public double getQcaPoints(){
+
+    public double getQcaPoints() {
         LetterGrades grade = getGrade();
         switch (grade) {
             case A1: return 4.0;

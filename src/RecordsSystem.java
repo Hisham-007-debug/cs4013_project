@@ -14,17 +14,29 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.apache.commons.csv.CSVRecord;
 
+/**
+ * A system for storing records for a university.
+ */
 public class RecordsSystem {
     private Set<Person> people;
     private Set<Module> modules;
     private Set<Programme> programmes;
 
+    /**
+     * Constructs a new, blank, {@code RecordsSystem}.
+     */
     public RecordsSystem() {
         people = new HashSet<>();
         programmes = new HashSet<>();
         modules = new HashSet<>();
     }
 
+    /**
+     * Adds a {@link Person} to the system.
+     *
+     * @param person the person to add
+     * @throws IllegalArgumentException if the ID is already used
+     */
     public void addPerson(Person person) throws IllegalArgumentException {
         if (people //
                 .parallelStream()
@@ -34,6 +46,11 @@ public class RecordsSystem {
         people.add(person);
     }
 
+    /**
+     * Filters all the {@link Person}s in the system for {@link Student}s.
+     *
+     * @return the set of all Students.
+     */
     public Set<Student> getStudents() {
         return people
             .parallelStream()                  // using streams since i'm familiar with rust's iterators
@@ -42,6 +59,11 @@ public class RecordsSystem {
             .collect(Collectors.toSet());      // turns stream back to set
     }
 
+    /**
+     * Filters all the {@link Person}s in the system for {@link Professor}s.
+     *
+     * @return the set of all Professors.
+     */
     public Set<Professor> getProfessors() {
         return people //
             .parallelStream()
@@ -50,6 +72,13 @@ public class RecordsSystem {
             .collect(Collectors.toSet());
     }
 
+    /**
+     * Finds a {@link Student} with a given ID
+     *
+     * @param id the ID to find
+     * @return the matching Student
+     * @throws IllegalArgumentException if no such Student exists
+     */
     public Student getStudent(int id) throws IllegalArgumentException {
         return getStudents() //
             .parallelStream()
@@ -58,6 +87,13 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Student %s does not exist".formatted(id)));
     }
 
+    /**
+     * Finds a {@link Professor} with a given ID
+     *
+     * @param id the ID to find
+     * @return the matching Professor
+     * @throws IllegalArgumentException if no such Professor exists
+     */
     public Professor getProfessor(int id) throws IllegalArgumentException {
         return getProfessors() //
             .parallelStream()
@@ -66,6 +102,15 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Professor %s does not exist".formatted(id)));
     }
 
+    /**
+     * Removes a {@link Person} from the system.
+     *
+     * This also removes them from any {@link Programme}s or {@link Module}s
+     * that reference them.
+     *
+     * @param id the ID of the person to remove
+     * @return if the removal succeded
+     */
     public boolean removePerson(int id) {
         for (Person p : people) {
             if (p.getId() == id) {
@@ -82,6 +127,12 @@ public class RecordsSystem {
         return false;
     }
 
+    /**
+     * Adds a {@link Module} to the system.
+     *
+     * @param module the Module to add
+     * @throws IllegalArgumentException if the code is already used
+     */
     public void addModule(Module module) throws IllegalArgumentException {
         if (modules //
                 .parallelStream()
@@ -91,10 +142,22 @@ public class RecordsSystem {
         modules.add(module);
     }
 
+    /**
+     * Returns all the {@link Module}s in the system.
+     *
+     * @return the set of all Modules
+     */
     public Set<Module> getModules() {
         return modules;
     }
 
+    /**
+     * Finds a {@link Module} by its code.
+     *
+     * @param code the code to find
+     * @return the matching Module
+     * @throws IllegalArgumentException if no such Module exists
+     */
     public Module getModule(String code) throws IllegalArgumentException {
         return modules //
             .parallelStream()
@@ -103,6 +166,14 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Module %s does not exist".formatted(code)));
     }
 
+    /**
+     * Removes a {@link Module}.
+     *
+     * This also remves it from all {@link Programme}s and {@link Student} grades!
+     *
+     * @param code the code of the module to remove
+     * @return if the removal succeded
+     */
     public boolean removeModule(String code) {
         try {
             var mod = getModule(code);
@@ -114,6 +185,12 @@ public class RecordsSystem {
         }
     }
 
+    /**
+     * Adds a {@link Programme} to the system.
+     *
+     * @param programme the Programme to add
+     * @throws IllegalArgumentException if the code is already used
+     */
     public void addProgramme(Programme programme) throws IllegalArgumentException {
         if (programmes //
                 .parallelStream()
@@ -123,10 +200,22 @@ public class RecordsSystem {
         programmes.add(programme);
     }
 
+    /**
+     * Returns all the {@link Programme}s in the system.
+     *
+     * @return the set of all Programmes
+     */
     public Set<Programme> getProgrammes() {
         return programmes;
     }
 
+    /**
+     * Finds a {@link Programme} by its code.
+     *
+     * @param code the code to find
+     * @return the matching Programme
+     * @throws IllegalArgumentException if no such Programme exists
+     */
     public Programme getProgramme(int code) throws IllegalArgumentException {
         return programmes //
             .parallelStream()
@@ -135,6 +224,14 @@ public class RecordsSystem {
             .orElseThrow(() -> new IllegalArgumentException("Programme %s does not exist".formatted(code)));
     }
 
+    /**
+     * Removes a {@link Programme}.
+     *
+     * This also remves it from all {@link Student}s!
+     *
+     * @param code the code of the module to remove
+     * @return if the removal succeded
+     */
     public boolean removeProgramme(int code) {
         getStudents().parallelStream().forEach(s -> {
             if (s.getProgramme().getCode() == code) {
@@ -144,6 +241,11 @@ public class RecordsSystem {
         return programmes.removeIf(prog -> prog.getCode() == code);
     }
 
+    /**
+     * Serializes the {@code RecordsSystem} into a set of CSV files under {@code ./data/}
+     *
+     * @throws IOException if the underlying {@link CSVPrinter} and {@link File} calls fail
+     */
     public void serialize() throws IOException {
         Files.createDirectories(Paths.get("data"));
         // basic files
@@ -191,7 +293,12 @@ public class RecordsSystem {
         printer.close();
     }
 
-    // TODO: handle some stuff being blank or non-existant
+    /**
+     * Deserializes and constructs a {@code RecordsSystem}, based on the format of serialize().
+     *
+     * @return the new {@code RecordsSystem}
+     * @throws IOException if the underlying {@link CSVFormat} and {@link File} calls fail
+     */
     public static RecordsSystem deserialize() throws IOException {
         var rs = new RecordsSystem();
         // basic

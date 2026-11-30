@@ -2,8 +2,15 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.Optional;
 
+/**
+ * The main entry class of the system.
+ */
 public class RecordsCLI {
+    private RecordsCLI() {}
+
     /**
+     * Runs the main CLI.
+     *
      * @param args the raw command line; {@code args[0]} is the command name
      *             (add/update/list/remove/help) and the rest are its arguments.
      *             An empty array prints help.
@@ -90,7 +97,7 @@ public class RecordsCLI {
             }
             break;
         case "list":
-            if(sargs.length == 0) {
+            if (sargs.length == 0) {
                 for (Student s : rs.getStudents()) {
                     System.out.println(s);
                 }
@@ -110,56 +117,56 @@ public class RecordsCLI {
             String[] listArgs = Arrays.copyOfRange(sargs, 1, sargs.length);
             switch (listType) {
 
-                // if the command is "list students"
-                case "student":
+            // if the command is "list students"
+            case "student":
 
-                    // checks incase there is more than "students", if so print help args
-                    if (listArgs.length != 0) {
-                        printHelp(args);
-                        break;
-                    }
-
-                    // this just prints each student in the loop
-                    for (Student s : rs.getStudents()) {
-                        System.out.println(s);
-                    }
-                    break;
-                case "programme":
-
-                    if (listArgs.length != 0) {
-                        printHelp(args);
-                        break;
-                    }
-
-                    for (Programme p : rs.getProgrammes()) {
-                        System.out.println(p);
-                    }
-                    break;
-                case "module":
-
-                    if (listArgs.length != 0) {
-                        printHelp(args);
-                        break;
-                    }
-
-                    for (Module m : rs.getModules()) {
-                        System.out.println(m);
-                    }
-                    break;
-                case "professor":
-
-                    if (listArgs.length != 0) {
-                        printHelp(args);
-                        break;
-                    }
-
-                    for (Professor p : rs.getProfessors()) {
-                        System.out.println(p);
-                    }
-                    break;
-                default:
+                // checks incase there is more than "students", if so print help args
+                if (listArgs.length != 0) {
                     printHelp(args);
                     break;
+                }
+
+                // this just prints each student in the loop
+                for (Student s : rs.getStudents()) {
+                    System.out.println(s);
+                }
+                break;
+            case "programme":
+
+                if (listArgs.length != 0) {
+                    printHelp(args);
+                    break;
+                }
+
+                for (Programme p : rs.getProgrammes()) {
+                    System.out.println(p);
+                }
+                break;
+            case "module":
+
+                if (listArgs.length != 0) {
+                    printHelp(args);
+                    break;
+                }
+
+                for (Module m : rs.getModules()) {
+                    System.out.println(m);
+                }
+                break;
+            case "professor":
+
+                if (listArgs.length != 0) {
+                    printHelp(args);
+                    break;
+                }
+
+                for (Professor p : rs.getProfessors()) {
+                    System.out.println(p);
+                }
+                break;
+            default:
+                printHelp(args);
+                break;
             }
             break;
         case "update":
@@ -167,77 +174,77 @@ public class RecordsCLI {
                 String scommand = sargs[0].toLowerCase();
                 String[] ssargs = Arrays.copyOfRange(sargs, 1, sargs.length);
                 switch (scommand) {
-                    case "student":
-                        if (ssargs.length != 5) {
-                            printHelp(args);
-                            break;
-                        }
-                        try {
-                            Student st = rs.getStudent(Integer.parseInt(ssargs[0]));
-                            st.setName(ssargs[1]);
-                            st.setEmail(ssargs[2]);
-                            st.setProgramme(ssargs[3].toLowerCase().equals("null") ? null : rs.getProgramme(Integer.parseInt(ssargs[3])));
-                            st.setYearOfStudy(Integer.parseInt(ssargs[4]));
-                        } catch (IllegalArgumentException e) {
-                            printErr(e.getMessage());
-                        }
-                        break;
-                    case "professor":
-                        if (ssargs.length != 3) {
-                            printHelp(args);
-                            break;
-                        }
-                        try {
-                            Professor p = rs.getProfessor(Integer.parseInt(ssargs[0]));
-                            p.setName(ssargs[1]);
-                            p.setEmail(ssargs[2]);
-                        } catch (IllegalArgumentException e) {
-                            printErr(e.getMessage());
-                        }
-                        break;
-                    case "programme":
-                        if (ssargs.length != 3) {
-                            printHelp(args);
-                            break;
-                        }
-                        try {
-                            Programme prog = rs.getProgramme(Integer.parseInt(ssargs[0]));
-                            prog.setName(ssargs[1]);
-                            prog.setCourseHead(rs.getProfessor(Integer.parseInt(ssargs[2])));
-                        } catch (IllegalArgumentException e) {
-                            printErr(e.getMessage());
-                        }
-                        break;
-                    case "module":
-                        if (ssargs.length != 4) {
-                            printHelp(args);
-                            break;
-                        }
-                        try {
-                            Module m = rs.getModule(ssargs[0]);
-                            m.setName(ssargs[1]);
-                            m.setModuleHead(rs.getProfessor(Integer.parseInt(ssargs[2])));
-                            m.setCredits(Integer.parseInt(ssargs[3]));
-                        } catch (IllegalArgumentException e) {
-                            printErr(e.getMessage());
-                        }
-                        break;
-                    case "grade":
-                        if (ssargs.length != 3) {
-                            printHelp(args);
-                            break;
-                        }
-                        try {
-                            Student st = rs.getStudent(Integer.parseInt(ssargs[0]));
-                            Module m = rs.getModule(ssargs[1]);
-                            st.updateResult(m, Float.parseFloat(ssargs[2]));
-                        } catch (IllegalArgumentException e) {
-                            printErr(e.getMessage());
-                        }
-                        break;
-                    default:
+                case "student":
+                    if (ssargs.length != 5) {
                         printHelp(args);
                         break;
+                    }
+                    try {
+                        Student st = rs.getStudent(Integer.parseInt(ssargs[0]));
+                        st.setName(ssargs[1]);
+                        st.setEmail(ssargs[2]);
+                        st.enrol(ssargs[3].toLowerCase().equals("null") ? null : rs.getProgramme(Integer.parseInt(ssargs[3])));
+                        st.setYearOfStudy(Integer.parseInt(ssargs[4]));
+                    } catch (IllegalArgumentException e) {
+                        printErr(e.getMessage());
+                    }
+                    break;
+                case "professor":
+                    if (ssargs.length != 3) {
+                        printHelp(args);
+                        break;
+                    }
+                    try {
+                        Professor p = rs.getProfessor(Integer.parseInt(ssargs[0]));
+                        p.setName(ssargs[1]);
+                        p.setEmail(ssargs[2]);
+                    } catch (IllegalArgumentException e) {
+                        printErr(e.getMessage());
+                    }
+                    break;
+                case "programme":
+                    if (ssargs.length != 3) {
+                        printHelp(args);
+                        break;
+                    }
+                    try {
+                        Programme prog = rs.getProgramme(Integer.parseInt(ssargs[0]));
+                        prog.setName(ssargs[1]);
+                        prog.setCourseHead(rs.getProfessor(Integer.parseInt(ssargs[2])));
+                    } catch (IllegalArgumentException e) {
+                        printErr(e.getMessage());
+                    }
+                    break;
+                case "module":
+                    if (ssargs.length != 4) {
+                        printHelp(args);
+                        break;
+                    }
+                    try {
+                        Module m = rs.getModule(ssargs[0]);
+                        m.setName(ssargs[1]);
+                        m.setModuleHead(rs.getProfessor(Integer.parseInt(ssargs[2])));
+                        m.setCredits(Integer.parseInt(ssargs[3]));
+                    } catch (IllegalArgumentException e) {
+                        printErr(e.getMessage());
+                    }
+                    break;
+                case "grade":
+                    if (ssargs.length != 3) {
+                        printHelp(args);
+                        break;
+                    }
+                    try {
+                        Student st = rs.getStudent(Integer.parseInt(ssargs[0]));
+                        Module m = rs.getModule(ssargs[1]);
+                        st.updateResult(m, Float.parseFloat(ssargs[2]));
+                    } catch (IllegalArgumentException e) {
+                        printErr(e.getMessage());
+                    }
+                    break;
+                default:
+                    printHelp(args);
+                    break;
                 }
             } catch (IndexOutOfBoundsException e) {
                 printHelp(args);
