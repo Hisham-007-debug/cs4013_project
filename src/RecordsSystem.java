@@ -234,7 +234,11 @@ public class RecordsSystem {
             map.accept(r);
         }
     }
-
+    /**
+     * Returns the RecordsSystem as a short one-line description.
+     *
+     * @return the size for Students, Professors and Programmes from the hashset
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("Records System\n");

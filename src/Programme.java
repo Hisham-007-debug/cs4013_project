@@ -1,7 +1,4 @@
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class Programme {
     private int code;
@@ -68,18 +65,30 @@ public class Programme {
     public Map<Semester, Set<Module>> getModules() {
         return modules;
     }
-
+    /**
+     * Returns the programme as multi-line text. It shows the programme code and name,
+     * the course head ("TBA" if none is set), the number of students enrolled, and
+     * the modules listed in order, grouped by year and semester.
+     *
+     * @return a description of this programme, spread over several lines
+     */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("%d %s%n".formatted(code, name));
-        sb.append("Course Head: ").append(courseHead == null ? "TBA" : courseHead).append('\n');
-        sb.append("Students enrolled: ").append(students.size()).append('\n');
-        sb.append("Modules:\n");
+        String text = code + " " + name + "\n";
+        if (courseHead == null) {
+            text = text + "Course Head: TBA\n";
+        } else {
+            text = text + "Course Head: " + courseHead + "\n";
+        }
+        text = text + "Students enrolled: " + students.size() + "\n";
+        text = text + "Modules:\n";
+        for (Semester semester : new TreeSet<>(modules.keySet())) {
+            text = text + "  " + semester + ":\n";
 
-        modules.entrySet().stream().sorted((e1, e2) -> e1.getKey().compareTo(e2.getKey())).forEachOrdered(e -> {
-            sb.append("  ").append(e.getKey()).append(":\n");
-            e.getValue().forEach(m -> sb.append("    ").append(m).append('\n'));
-        });
-        return sb.toString();
+            for (Module module : modules.get(semester)) {
+                text = text + "    " + module + "\n";
+            }
+        }
+        return text;
     }
 }
